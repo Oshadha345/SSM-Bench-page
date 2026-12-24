@@ -24,16 +24,16 @@
 <link rel="canonical" href="https://oshadha345.github.io/SSM-Bench-page/">
 <link rel="icon" type="image/svg+xml" href="./static/images/mark.svg">
 <link rel="stylesheet" href="./static/css/fonts.css">
-<link rel="stylesheet" href="./static/css/page.css">
-<link rel="stylesheet" href="./static/css/results.css">
-<script defer src="./static/js/index.js"></script>
-<script defer src="./static/js/results.js"></script>
+<link rel="stylesheet" href="./static/css/page.css?v=0d6b62dc19da">
+<link rel="stylesheet" href="./static/css/results.css?v=0c6428b9eb0b">
+<script defer src="./static/js/index.js?v=c998a473f19a"></script>
+<script defer src="./static/js/results.js?v=f5fa2414dfaa"></script>
 </head>
 <body class="bench">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap top">
 <a class="brand" href="#overview"><img src="./static/images/mark.svg" alt="" width="34" height="34">SSM-Bench</a>
-<nav id="main-nav" aria-label="Sections"><a href="#overview">Overview</a><a href="#explore">Examples</a><a href="#protocol">Protocol</a><a href="#results">Results</a></nav>
+<nav id="main-nav" aria-label="Sections"><a href="#overview">Overview</a><a href="#explore">Examples</a><a href="#protocol">Protocol</a><a href="#results">Results</a><a href="#reproducibility">Reproducibility</a></nav>
 <a class="cite-link" href="#cite"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h7v7l-4 5H3l3-5H3zM14 6h7v7l-4 5h-3l3-5h-3z"/></svg>Cite</a>
 <button id="menu" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 17h18"/></svg></button>
 </div></header>
@@ -42,6 +42,7 @@
  <div class="terrain" aria-hidden="true"><div></div><div></div></div>
  <div class="wrap intro">
  <a class="venue" href="https://ieeeigarss.org/" title="IGARSS 2026 - 2026 IEEE International Geoscience and Remote Sensing Symposium"><img src="./static/images/igarss.png" alt="IGARSS 2026 conference website"></a>
+ <p class="accepted"><a href="https://doi.org/10.1109/IGARSS60577.2026.11730911">Accepted at IEEE IGARSS 2026</a> <span>· Washington, D.C.</span></p>
  <h1>SSM<span>-Bench</span></h1>
  <p class="subtitle">A Controlled Benchmark of Visual State-Space Backbones with Domain-Shift and Boundary Analysis for Remote-Sensing Segmentation</p>
  <div class="authors"><a href="https://scholar.google.com/citations?user=704xSSwAAAAJ&amp;hl=en" aria-label="Nichula Wasalathilaka on Google Scholar">Nichula Wasalathilaka</a><a href="https://scholar.google.com/citations?user=MxZgkDYAAAAJ&amp;hl=en" aria-label="Dineth Perera on Google Scholar">Dineth Perera</a><a href="https://scholar.google.com/citations?user=9lirV1kAAAAJ&amp;hl=en" aria-label="Oshadha Samarakoon on Google Scholar">Oshadha Samarakoon</a><a href="https://scholar.google.com/citations?user=HDFMos8AAAAJ&amp;hl=en" aria-label="Buddhi Wijenayake on Google Scholar">Buddhi Wijenayake</a><a href="https://scholar.google.com/citations?user=6_XOJbsAAAAJ&amp;hl=en" aria-label="Roshan Godaliyadda on Google Scholar">Roshan Godaliyadda</a><a href="https://scholar.google.com/citations?user=f5h5ByUAAAAJ&amp;hl=en" aria-label="Vijitha Herath on Google Scholar">Vijitha Herath</a><a href="https://scholar.google.com/citations?user=uJvb7zwAAAAJ&amp;hl=en" aria-label="Parakrama Ekanayake on Google Scholar">Parakrama Ekanayake</a></div>
@@ -84,7 +85,7 @@
  <p class="fineprint">All 12 state-space variants and both reference encoders supply features at strides 4, 8, 16 and 32. Each model trains for 50,000 iterations.</p>
  </div></section>
 <section class="block tint" id="results"><div class="wrap">
- <div class="section-head"><div class="kicker">Results</div><h2>Where the models struggle</h2><p>VMamba-Small leads on both datasets by mean intersection over union (mIoU). Its LoveDA score drops sharply at class boundaries, where even a narrow road can be hard to separate from its surroundings.</p></div>
+ <div class="section-head"><div class="kicker">Results</div><h2>Domain shift is harder from urban to rural</h2><p>All 14 encoders show the same pattern on LoveDA. VMamba-Small scores <strong>40.62% mIoU</strong> when trained on urban scenes and tested on rural ones. Reversing the direction raises its score to <strong>53.52%</strong>.</p></div>
  <div class="sb-results" id="sb-results">
   <div class="sb-card sb-ranking">
     <div class="sb-rank-top">
@@ -234,7 +235,31 @@
   </div>
 </div>
 
+ <aside class="lineage">
+  <h3>From domain shift to sharper boundaries</h3>
+  <p>Where does segmentation break down? On LoveDA, VMamba-Small reaches <strong>59.1% mIoU inside regions</strong> but only <strong>28.2% at their boundaries</strong>. A road can be easy to recognize and still be hard to trace.</p>
+  <p>That boundary problem guided our next work on change detection. <a href="https://oshadha345.github.io/MambaRefine-page/#method">MambaRefine-CD</a> uses edge features to correct the predicted outline. <a href="https://oshadha345.github.io/ORBIT-Mamba-page/#inference">ORBIT-Mamba</a> uses boundary supervision to train the shared encoder, then removes the extra branch for inference.</p>
+ </aside>
 </div></section>
+<section id="reproducibility" aria-labelledby="implementation-title">
+ <div class="wrap spec">
+  <p class="eyebrow">Reproducibility</p>
+  <h2 id="implementation-title">Implementation details</h2>
+  <p class="lead">We trained every encoder with the same decoder and loss. For the LoveDA transfer tests, we trained on one domain and evaluated on the other without adaptation.</p>
+  <table class="reproducibility-table" aria-labelledby="implementation-title">
+   <tbody>
+     <tr><th id="key-0-0">Optimizer</th><td headers="key-0-0">AdamW</td><th id="key-0-2">Batch size</th><td headers="key-0-2">4</td></tr>
+     <tr><th id="key-1-0">Schedule</th><td headers="key-1-0">50,000 iterations</td><th id="key-1-2">LR decay</th><td headers="key-1-2">Polynomial, power 0.9</td></tr>
+     <tr><th id="key-2-0">Encoder LR</th><td headers="key-2-0">6 × 10⁻⁵</td><th id="key-2-2">Decoder LR</th><td headers="key-2-2">3 × 10⁻⁴</td></tr>
+     <tr><th id="key-3-0">Pretraining</th><td headers="key-3-0">ImageNet-1K</td><th id="key-3-2">Weight decay</th><td headers="key-3-2">0.05</td></tr>
+     <tr><th id="key-4-0">Input</th><td headers="key-4-0">512 × 512 RGB</td><th id="key-4-2">Output strides</th><td headers="key-4-2">4, 8, 16, 32</td></tr>
+     <tr><th id="key-5-0">LoveDA split</th><td headers="key-5-0">Official train / validation</td><th id="key-5-2">Potsdam split</th><td headers="key-5-2">24 train / 14 validation tiles</td></tr>
+     <tr><th id="key-6-0">Hardware</th><td headers="key-6-0">NVIDIA Quadro GV100, 32 GB</td><th id="key-6-2">Software</th><td headers="key-6-2">PyTorch 2.0.1, CUDA 11.5</td></tr>
+     <tr><th id="key-7-0">Throughput</th><td headers="key-7-0">FP32, 50 warm-up iterations</td><th id="key-7-2">Timed run</th><td headers="key-7-2">300 iterations</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
 
 <section id="cite" class="block citation"><div class="wrap">
 <div class="cite-row"><div><div class="kicker">IGARSS 2026</div><h2>Citation</h2></div>
