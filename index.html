@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSM-Bench · A Controlled Benchmark of Visual State-Space Backbones with Domain-Shift and Boundary Analysis for Remote-Sensing Segmentation</title>
+<meta name="description" content="Fourteen encoders, one shared decoder. Compare semantic segmentation on LoveDA and ISPRS Potsdam, from domain shift to boundary accuracy.">
+<meta name="citation_title" content="A Controlled Benchmark of Visual State-Space Backbones with Domain-Shift and Boundary Analysis for Remote-Sensing Segmentation">
+<meta name="citation_author" content="Nichula Wasalathilaka">
+<meta name="citation_author" content="Dineth Perera">
+<meta name="citation_author" content="Oshadha Samarakoon">
+<meta name="citation_author" content="Buddhi Wijenayake">
+<meta name="citation_author" content="Roshan Godaliyadda">
+<meta name="citation_author" content="Vijitha Herath">
+<meta name="citation_author" content="Parakrama Ekanayake">
+<meta name="citation_conference_title" content="IGARSS 2026 - 2026 IEEE International Geoscience and Remote Sensing Symposium">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_doi" content="10.1109/IGARSS60577.2026.11730911">
+<meta name="citation_pdf_url" content="https://arxiv.org/pdf/2604.18721">
+<meta property="og:title" content="A Controlled Benchmark of Visual State-Space Backbones with Domain-Shift and Boundary Analysis for Remote-Sensing Segmentation">
+<meta property="og:description" content="Fourteen encoders, one shared decoder. Compare semantic segmentation on LoveDA and ISPRS Potsdam, from domain shift to boundary accuracy.">
+<meta property="og:image" content="https://oshadha345.github.io/SSM-Bench-page/static/images/architecture.webp">
+<meta property="og:url" content="https://oshadha345.github.io/SSM-Bench-page/">
+<link rel="canonical" href="https://oshadha345.github.io/SSM-Bench-page/">
+<link rel="icon" type="image/svg+xml" href="./static/images/mark.svg">
+<link rel="stylesheet" href="./static/css/fonts.css">
+<link rel="stylesheet" href="./static/css/page.css">
+<link rel="stylesheet" href="./static/css/results.css">
+<script defer src="./static/js/index.js"></script>
+<script defer src="./static/js/results.js"></script>
+</head>
+<body class="bench">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap top">
+<a class="brand" href="#overview"><img src="./static/images/mark.svg" alt="" width="34" height="34">SSM-Bench</a>
+<nav id="main-nav" aria-label="Sections"><a href="#overview">Overview</a><a href="#explore">Examples</a><a href="#protocol">Protocol</a><a href="#results">Results</a></nav>
+<a class="cite-link" href="#cite"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h7v7l-4 5H3l3-5H3zM14 6h7v7l-4 5h-3l3-5h-3z"/></svg>Cite</a>
+<button id="menu" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 17h18"/></svg></button>
+</div></header>
+<main id="main">
+<section id="overview" class="mast">
+ <div class="terrain" aria-hidden="true"><div></div><div></div></div>
+ <div class="wrap intro">
+ <a class="venue" href="https://ieeeigarss.org/" title="IGARSS 2026 - 2026 IEEE International Geoscience and Remote Sensing Symposium"><img src="./static/images/igarss.png" alt="IGARSS 2026 conference website"></a>
+ <h1>SSM<span>-Bench</span></h1>
+ <p class="subtitle">A Controlled Benchmark of Visual State-Space Backbones with Domain-Shift and Boundary Analysis for Remote-Sensing Segmentation</p>
+ <div class="authors"><a href="https://scholar.google.com/citations?user=704xSSwAAAAJ&amp;hl=en" aria-label="Nichula Wasalathilaka on Google Scholar">Nichula Wasalathilaka</a><a href="https://scholar.google.com/citations?user=MxZgkDYAAAAJ&amp;hl=en" aria-label="Dineth Perera on Google Scholar">Dineth Perera</a><a href="https://scholar.google.com/citations?user=9lirV1kAAAAJ&amp;hl=en" aria-label="Oshadha Samarakoon on Google Scholar">Oshadha Samarakoon</a><a href="https://scholar.google.com/citations?user=HDFMos8AAAAJ&amp;hl=en" aria-label="Buddhi Wijenayake on Google Scholar">Buddhi Wijenayake</a><a href="https://scholar.google.com/citations?user=6_XOJbsAAAAJ&amp;hl=en" aria-label="Roshan Godaliyadda on Google Scholar">Roshan Godaliyadda</a><a href="https://scholar.google.com/citations?user=f5h5ByUAAAAJ&amp;hl=en" aria-label="Vijitha Herath on Google Scholar">Vijitha Herath</a><a href="https://scholar.google.com/citations?user=uJvb7zwAAAAJ&amp;hl=en" aria-label="Parakrama Ekanayake on Google Scholar">Parakrama Ekanayake</a></div>
+ <p class="affiliation">University of Peradeniya, Sri Lanka</p>
+ <div class="actions"><a href="https://arxiv.org/abs/2604.18721"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v15H5V2z M14 2v6h5 M9 12h6 M9 16h5"/></svg>Paper</a><a href="https://github.com/Dineth14/Mamba-Segmentation"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Code</a><a href="https://huggingface.co/dineth18/Mamba-Segmentation"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2.7 7.2v10L12 22l9.3-4.8v-10L12 2Zm0 20V12L3 7.2M12 12l9-4.8M7.5 4.6l9 5"/></svg>Models</a><a href="https://doi.org/10.1109/IGARSS60577.2026.11730911"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7L12 5M13.5 10.5a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7L12 19"/></svg>DOI</a></div>
+ </div>
+</section>
+<section id="explore" class="wrap sample lift" aria-labelledby="example-title">
+ <div class="bar"><h2 id="example-title">Segmentation explorer</h2>
+ <div class="switch dataset" role="group" aria-label="Image dataset"><button aria-pressed="true">LoveDA</button><button aria-pressed="false">Potsdam</button></div>
+ <div class="paging"><button aria-label="Previous scene"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><output>01 / 04</output><button aria-label="Next scene"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+ <div class="tiles">
+ <button class="tile"><img src="./static/images/love-1-rgb.webp" alt="LoveDA aerial scene 1"><span>RGB input</span><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+ <button class="tile"><img src="./static/images/love-1-gt.webp" alt="LoveDA reference labels"><span>Ground truth</span><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+ <button class="tile"><img src="./static/images/love-1-p1.webp" alt="Segmentation prediction"><span>VMamba-S</span><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+ <button class="tile"><img src="./static/images/love-1-e1.webp" alt="Errors in the prediction"><span>Error map</span><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+ </div>
+ <div class="legend" aria-live="polite"></div>
+ <div class="switch models" role="group" aria-label="Displayed encoder"><button aria-pressed="true">VMamba-S</button><button aria-pressed="false">VMamba-B</button><button aria-pressed="false">MambaVision-L</button><button aria-pressed="false">VMamba-T</button><button aria-pressed="false">Spatial-Mamba-B</button></div>
+</section>
+<section id="protocol" class="block"><div class="wrap">
+ <div class="section-head"><div class="kicker">Controlled benchmark</div>
+ <h2>What changes when only the encoder changes?</h2>
+ <p>We trained 14 encoders with the same lightweight U-Net decoder, loss and training schedule. Each encoder sees a 512 × 512 RGB patch and returns features at four scales.</p></div>
+ <div class="pipeline card">
+ <div class="pipe-head"><h3>One pipeline, three state-space families</h3><button class="original"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg> Paper diagram</button></div>
+ <div class="pipe-flow">
+ <div class="map-node"><img loading="lazy" src="./static/images/love-4-rgb.webp" alt=""><b>RGB patch</b></div>
+ <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+ <div class="families" role="group" aria-label="Encoder family"><button aria-pressed="true">VMamba</button><button aria-pressed="false">MambaVision</button><button aria-pressed="false">Spatial-Mamba</button></div>
+ <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+ <div class="pyramid"><div aria-hidden="true"><i></i><i></i><i></i><i></i></div><b>4 scales</b></div>
+ <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+ <div class="unet"><svg viewBox="0 0 112 56" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 9 55 50 102 9M10 9h92M26 24h60M40 37h32"/><g fill="#fff" stroke-width="3"><rect x="2" y="1" width="16" height="16" rx="3"/><rect x="19" y="17" width="13" height="13" rx="2"/><rect x="35" y="32" width="11" height="11" rx="2"/><rect x="51" y="45" width="9" height="9" rx="2"/><rect x="66" y="32" width="11" height="11" rx="2"/><rect x="80" y="17" width="13" height="13" rx="2"/><rect x="94" y="1" width="16" height="16" rx="3"/></g></svg><b>Fixed decoder</b></div>
+ <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+ <div class="map-node"><img loading="lazy" src="./static/images/love-4-p1.webp" alt="LoveDA predicted class map"><b>Class map</b></div>
+ </div>
+ <div class="method-note" aria-live="polite"><strong>VMamba</strong><span>Four scan directions carry information across the image. The example shows VMamba-S.</span></div>
+ </div>
+ <p class="fineprint">All 12 state-space variants and both reference encoders supply features at strides 4, 8, 16 and 32. Each model trains for 50,000 iterations.</p>
+ </div></section>
+<section class="block tint" id="results"><div class="wrap">
+ <div class="section-head"><div class="kicker">Results</div><h2>Where the models struggle</h2><p>VMamba-Small leads on both datasets by mean intersection over union (mIoU). Its LoveDA score drops sharply at class boundaries, where even a narrow road can be hard to separate from its surroundings.</p></div>
+ <div class="sb-results" id="sb-results">
+  <div class="sb-card sb-ranking">
+    <div class="sb-rank-top">
+      <h3>Backbone rankings</h3>
+      <div class="sb-pills sb-datasets" role="group" aria-label="Dataset" hidden>
+        <button type="button" data-dataset="loveda" aria-pressed="true">LoveDA</button>
+        <button type="button" data-dataset="potsdam" aria-pressed="false">Potsdam</button>
+      </div>
+    </div>
+    <div class="sb-pills sb-metrics" role="group" aria-label="Metric" hidden>
+      <button type="button" data-metric="miou" aria-pressed="true" title="Mean intersection over union">mIoU</button>
+      <button type="button" data-metric="f1" aria-pressed="false" title="F1 score">F1</button>
+      <button type="button" data-metric="oa" aria-pressed="false" title="Overall accuracy">OA</button>
+      <button type="button" data-metric="fps" aria-pressed="false" title="Inference throughput">Speed</button>
+    </div>
+    <div class="sb-chart-top">
+      <p class="sb-chart-mode" aria-live="polite">LoveDA · mIoU (%)</p>
+      <p aria-hidden="true" class="sb-axis"><span>0</span><span>50</span><span>100</span></p>
+    </div>
+    <ol class="sb-rank" aria-label="Backbones ranked by LoveDA mIoU" role="list">
+      <li class="sb-rank-row sb-leading" data-backbone="VMamba-Small" data-family="SSM">
+        <span class="sb-rank-number" aria-hidden="true">1</span>
+        <span class="sb-model">VMamba-Small</span>
+        <span class="sb-track" aria-hidden="true"><span class="sb-fill" style="--sb-value:0.5566"></span></span>
+        <span class="sb-value">55.66</span>
+      </li>
+      <li class="sb-rank-row" data-backbone="VMamba-Base" data-family="SSM">
+        <span class="sb-rank-number" aria-hidden="true">2</span>
+        <span class="sb-model">VMamba-Base</span>
+        <span class="sb-track" aria-hidden="true"><span class="sb-fill" style="--sb-value:0.5561"></span></span>
+        <span class="sb-value">55.61</span>
+      </li>
+      <li class="sb-rank-row" data-backbone="MambaVision-L" data-family="SSM">
+        <span class="sb-rank-number" aria-hidden="true">3</span>
+        <span class="sb-model">MambaVision-L</span>
+        <span class="sb-track" aria-hidden="true"><span class="sb-fill" style="--sb-value:0.5525"></span></span>
+        <span class="sb-value">55.25</span>
+      </li>
+      <li class="sb-rank-row" data-backbone="VMamba-Tiny" data-family="SSM">
+        <span class="sb-rank-number" aria-hidden="true">4</span>
+        <span class="sb-model">VMamba-Tiny</span>
+        <span class="sb-track" aria-hidden="true"><span class="sb-fill" style="--sb-value:0.5519"></span></span>
+        <span class="sb-value">55.19</span>
+      </li>
+      <li class="sb-rank-row" data-backbone="MambaVision-B" data-family="SSM">
+        <span class="sb-rank-number" aria-hidden="true">5</span>
+        <span class="sb-model">MambaVision-B</span>
+        <span class="sb-track" aria-hidden="true"><span class="sb-fill" style="--sb-value:0.5517"></span></span>
+        <span class="sb-value">55.17</span>
+      </li>
+      <li class="sb-rank-row" data-backbone="MambaVision-L2" data-family="SSM">
+        <span class="sb-rank-number" aria-hidden="true">6</span>
+        <span class="sb-model">MambaVision-L2</span>
+        <span class="sb-track" aria-hidden="true"><span class="sb-fill" style="--sb-value:0.5497"></span></span>
+        <span class="sb-value">54.97</span>
+      </li>
+      <li class="sb-rank-row" data-backbone="MambaVision-T2" data-family="SSM">
+        <span class="sb-rank-number" aria-hidden="true">7</span>
+        <span class="sb-model">MambaVision-T2</span>
+        <span class="sb-track" aria-hidden="true"><span class="sb-fill" style="--sb-value:0.5493"></span></span>
+        <span class="sb-value">54.93</span>
+      </li>
+      <li class="sb-rank-row" data-backbone="MambaVision-T" data-family="SSM">
+        <span class="sb-rank-number" aria-hidden="true">8</span>
+        <span class="sb-model">MambaVision-T</span>
+        <span class="sb-track" aria-hidden="true"><span class="sb-fill" style="--sb-value:0.5439"></span></span>
+        <span class="sb-value">54.39</span>
+      </li>
+      <li class="sb-rank-row" data-backbone="MambaVision-S" data-family="SSM">
+        <span class="sb-rank-number" aria-hidden="true">9</span>
+        <span class="sb-model">MambaVision-S</span>
+        <span class="sb-track" aria-hidden="true"><span class="sb-fill" style="--sb-value:0.5371"></span></span>
+        <span class="sb-value">53.71</span>
+      </li>
+      <li class="sb-rank-row" data-backbone="UNetFormer" data-family="Transformer">
+        <span class="sb-rank-number" aria-hidden="true">10</span>
+        <span class="sb-model">UNetFormer</span>
+        <span class="sb-track" aria-hidden="true"><span class="sb-fill" style="--sb-value:0.4861"></span></span>
+        <span class="sb-value">48.61</span>
+      </li>
+      <li class="sb-rank-row" data-backbone="Spatial-Mamba-B" data-family="SSM">
+        <span class="sb-rank-number" aria-hidden="true">11</span>
+        <span class="sb-model">Spatial-Mamba-B</span>
+        <span class="sb-track" aria-hidden="true"><span class="sb-fill" style="--sb-value:0.4803"></span></span>
+        <span class="sb-value">48.03</span>
+      </li>
+      <li class="sb-rank-row" data-backbone="Spatial-Mamba-S" data-family="SSM">
+        <span class="sb-rank-number" aria-hidden="true">12</span>
+        <span class="sb-model">Spatial-Mamba-S</span>
+        <span class="sb-track" aria-hidden="true"><span class="sb-fill" style="--sb-value:0.4654"></span></span>
+        <span class="sb-value">46.54</span>
+      </li>
+      <li class="sb-rank-row" data-backbone="Spatial-Mamba-T" data-family="SSM">
+        <span class="sb-rank-number" aria-hidden="true">13</span>
+        <span class="sb-model">Spatial-Mamba-T</span>
+        <span class="sb-track" aria-hidden="true"><span class="sb-fill" style="--sb-value:0.4556"></span></span>
+        <span class="sb-value">45.56</span>
+      </li>
+      <li class="sb-rank-row" data-backbone="DeepLabv3" data-family="CNN">
+        <span class="sb-rank-number" aria-hidden="true">14</span>
+        <span class="sb-model">DeepLabv3</span>
+        <span class="sb-track" aria-hidden="true"><span class="sb-fill" style="--sb-value:0.4301"></span></span>
+        <span class="sb-value">43.01</span>
+      </li>
+    </ol>
+    <p class="sb-note sb-scope">Train on both domains and evaluate on the combined validation set.</p>
+    <p class="sb-note sb-reference">DeepLabv3 and UNetFormer use their respective encoders with the same lightweight U-Net decoder as the SSMs.</p>
+  </div>
+
+  <div class="sb-diagnostics">
+    <article class="sb-card sb-diagnostic">
+      <p class="sb-context">LoveDA <span aria-hidden="true">/</span> Domain transfer</p>
+      <h3>Training on rural scenes transfers better</h3>
+      <p class="sb-diagnostic-copy">Rural → Urban beats Urban → Rural for every tested encoder.</p>
+      <div class="sb-mini" role="group" aria-label="VMamba-Small cross-domain mIoU percentages">
+        <div class="sb-measure" data-metric="ru">
+          <span>Rural → Urban</span><strong>53.52</strong>
+          <span class="sb-track" aria-hidden="true"><span class="sb-fill" style="--sb-value:.5352"></span></span>
+        </div>
+        <div class="sb-measure" data-metric="ur">
+          <span>Urban → Rural</span><strong>40.62</strong>
+          <span class="sb-track" aria-hidden="true"><span class="sb-fill" style="--sb-value:.4062"></span></span>
+        </div>
+      </div>
+      <p class="sb-note">VMamba-Small · mIoU (%) · source-only training</p>
+      <div class="sb-shifts" role="group" aria-label="Rank by transfer direction" hidden>
+        <button type="button" data-metric="ru" aria-pressed="false" aria-controls="sb-results" title="Rank by Rural to Urban mIoU">Rank R→U <span aria-hidden="true">↗</span></button>
+        <button type="button" data-metric="ur" aria-pressed="false" aria-controls="sb-results" title="Rank by Urban to Rural mIoU">Rank U→R <span aria-hidden="true">↗</span></button>
+      </div>
+    </article>
+
+    <article class="sb-card sb-diagnostic sb-boundary">
+      <p class="sb-context">LoveDA <span aria-hidden="true">/</span> Boundary diagnosis</p>
+      <h3>Fine edges are harder to segment</h3>
+      <div class="sb-mini" role="group" aria-label="VMamba-Small boundary and interior mIoU percentages">
+        <div class="sb-measure sb-edge">
+          <span>Boundary</span><strong>28.2</strong>
+          <span class="sb-track" aria-hidden="true"><span class="sb-fill" style="--sb-value:.282"></span></span>
+        </div>
+        <div class="sb-measure">
+          <span>Interior</span><strong>59.1</strong>
+          <span class="sb-track" aria-hidden="true"><span class="sb-fill" style="--sb-value:.591"></span></span>
+        </div>
+      </div>
+      <p class="sb-note">VMamba-Small · mIoU (%) · 2-pixel boundary dilation</p>
+    </article>
+  </div>
+</div>
+
+</div></section>
+
+<section id="cite" class="block citation"><div class="wrap">
+<div class="cite-row"><div><div class="kicker">IGARSS 2026</div><h2>Citation</h2></div>
+<button class="copy"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span aria-live="polite">Copy BibTeX</span></button></div>
+<pre id="bib"><code>@inproceedings{wasalathilaka2026controlled,
+  title     = {{A Controlled Benchmark of Visual State-Space Backbones with Domain-Shift and Boundary Analysis for Remote-Sensing Segmentation}},
+  author    = {Nichula Wasalathilaka and Dineth Perera and Oshadha Samarakoon and Buddhi Wijenayake and Roshan Godaliyadda and Vijitha Herath and Parakrama Ekanayake},
+  booktitle = {IGARSS 2026 - 2026 IEEE International Geoscience and Remote Sensing Symposium},
+  pages     = {6155--6159},
+  year      = {2026},
+  doi       = {10.1109/IGARSS60577.2026.11730911}
+}</code></pre>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#overview"><img src="./static/images/mark.svg" alt="" width="34" height="34">SSM-Bench</a><span>University of Peradeniya · Sri Lanka</span><a href="#overview">Back to top <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l7-7 7 7M12 5v15"/></svg></a></div></footer>
+<dialog id="focus" aria-labelledby="focus-name"><div class="focus-top"><h3 id="focus-name">Figure</h3><a href="./static/images/architecture.webp" target="_blank" rel="noopener">Original size ↗</a><button aria-label="Close image"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div class="focus-stage"></div></dialog>
+</body>
+</html>
